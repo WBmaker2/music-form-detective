@@ -7,6 +7,7 @@ const BASE_URL = process.argv[2] ?? "https://wbmaker2.github.io/music-form-detec
 const consoleErrors = [];
 const pageErrors = [];
 const failedRequests = [];
+const abortedAudioRequests = [];
 
 const FORM_NAME_REGEXES = [/A-A \(/, /A-B \(/, /A-B \(/, /A-B-A/, /A-B-A/, /A-B-A/];
 const EVIDENCE_NAME_REGEXES = [
@@ -28,9 +29,16 @@ try {
     if (message.type() === "error") consoleErrors.push(message.text());
   });
   page.on("pageerror", (error) => pageErrors.push(String(error)));
-  page.on("requestfailed", (request) =>
-    failedRequests.push(`${request.url()} ${request.failure()?.errorText}`),
-  );
+  page.on("requestfailed", (request) => {
+    const url = request.url();
+    const errorText = request.failure()?.errorText ?? "";
+    // 미션 전환 시 의도된 pause()로 진행 중이던 오디오 다운로드는 중단될 수 있다(정상).
+    if (errorText === "net::ERR_ABORTED" && url.endsWith(".wav")) {
+      abortedAudioRequests.push(url);
+      return;
+    }
+    failedRequests.push(`${url} ${errorText}`);
+  });
 
   await page.goto(BASE_URL, { waitUntil: "networkidle" });
   const title = await page.title();
@@ -78,6 +86,7 @@ try {
   console.log(`제목: ${title}`);
   console.log(`favicon: ${favicon}`);
   console.log(`보고서 미션 행: ${reportRows}`);
+  console.log(`의도적으로 중단된 오디오 요청: ${abortedAudioRequests.length}건`);
   console.log("라이브 검증 통과 — 콘솔 오류 0건, 페이지 오류 0건, 실패 요청 0건, 가로 넘침 0px");
 } finally {
   await browser.close();
