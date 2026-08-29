@@ -1,0 +1,224 @@
+.mfd-app {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+.mfd-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 2px solid var(--mfd-line);
+  margin-bottom: 16px;
+}
+
+.mfd-app-name {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+.mfd-header-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.mfd-a11y-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mfd-main {
+  display: block;
+}
+
+h1:focus,
+h2:focus,
+h3:focus {
+  outline: none;
+}
+
+/* 버튼: 최소 터치 목표 44px */
+.mfd-button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 18px;
+  border-radius: var(--mfd-radius-small);
+  border: 2px solid transparent;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mfd-button-primary {
+  background: var(--mfd-accent);
+  color: #ffffff;
+}
+
+.mfd-button-primary:hover {
+  background: var(--mfd-accent-dark);
+}
+
+.mfd-button-ghost {
+  background: var(--mfd-paper-soft);
+  color: var(--mfd-ink);
+  border-color: var(--mfd-line);
+}
+
+.mfd-button:focus-visible,
+a:focus-visible,
+[tabindex="-1"]:focus {
+  outline: 3px solid var(--mfd-focus);
+  outline-offset: 2px;
+}
+
+.mfd-start-button {
+  font-size: 1.15rem;
+  padding: 14px 26px;
+}
+
+/* 입구 */
+.mfd-entrance h1 {
+  font-size: 2rem;
+  margin: 8px 0 4px;
+}
+
+.mfd-lead {
+  font-size: 1.1rem;
+  color: var(--mfd-ink-soft);
+  margin: 4px 0 16px;
+}
+
+.mfd-fact-list {
+  background: var(--mfd-paper-soft);
+  border: 2px solid var(--mfd-line);
+  border-radius: var(--mfd-radius);
+  padding: 14px 18px 14px 34px;
+  margin: 0 0 20px;
+}
+
+.mfd-section-title {
+  margin-top: 28px;
+  font-size: 1.25rem;
+}
+
+.mfd-mission-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.mfd-mission-item {
+  background: var(--mfd-paper-soft);
+  border: 2px solid var(--mfd-line);
+  border-radius: var(--mfd-radius);
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  align-items: baseline;
+}
+
+.mfd-mission-number {
+  grid-row: span 2;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--mfd-accent-soft);
+  color: var(--mfd-accent-dark);
+  font-weight: 800;
+}
+
+.mfd-mission-title {
+  font-size: 1.05rem;
+}
+
+.mfd-mission-hint {
+  color: var(--mfd-ink-soft);
+  font-size: 0.95rem;
+}
+
+/* 대화상자 */
+.mfd-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 33, 24, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 30;
+}
+
+.mfd-dialog {
+  background: var(--mfd-paper-soft);
+  border-radius: var(--mfd-radius);
+  box-shadow: var(--mfd-shadow);
+  max-width: 460px;
+  width: 100%;
+  max-height: 80vh;
+  overflow: auto;
+  padding: 16px 20px;
+}
+
+.mfd-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mfd-dialog-title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.mfd-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.mfd-history-list {
+  padding-left: 20px;
+  margin: 10px 0 4px;
+}
+
+/* 학습 화면 임시 카드 */
+.mfd-workbench h1,
+.mfd-locked h1,
+.mfd-error-panel h1 {
+  font-size: 1.6rem;
+  margin: 8px 0;
+}
+
+.mfd-step-hint {
+  color: var(--mfd-ink-soft);
+}
+
+.mfd-locked {
+  background: var(--mfd-warn-soft);
+  border: 2px solid var(--mfd-warn);
+  border-radius: var(--mfd-radius);
+  padding: 18px 20px;
+}
+
+.mfd-error-panel {
+  background: var(--mfd-warn-soft);
+  border: 2px solid var(--mfd-warn);
+  border-radius: var(--mfd-radius);
+  padding: 18px 20px;
+}

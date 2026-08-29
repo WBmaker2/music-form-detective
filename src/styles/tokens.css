@@ -1,0 +1,43 @@
+:root {
+  --mfd-paper: #fff6ea;
+  --mfd-paper-soft: #fffdf7;
+  --mfd-ink: #2b2118;
+  --mfd-ink-soft: #5c5044;
+  --mfd-accent: #2b5fc7;
+  --mfd-accent-dark: #1d4ed8;
+  --mfd-accent-soft: #e3ecff;
+  --mfd-orange: #e2732c;
+  --mfd-orange-soft: #ffe8d4;
+  --mfd-success: #1f7a3d;
+  --mfd-success-soft: #e0f3e7;
+  --mfd-warn: #a35a00;
+  --mfd-warn-soft: #fff1dc;
+  --mfd-line: #e5d9c6;
+  --mfd-focus: #1d4ed8;
+  --mfd-radius: 14px;
+  --mfd-radius-small: 9px;
+  --mfd-shadow: 0 6px 18px rgba(43, 33, 24, 0.08);
+}
+
+html {
+  font-size: 100%;
+}
+html.mfd-text-large {
+  font-size: 112.5%;
+}
+html.mfd-text-xlarge {
+  font-size: 125%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--mfd-paper);
+  color: var(--mfd-ink);
+  font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  line-height: 1.6;
+  font-size: 1rem;
+}

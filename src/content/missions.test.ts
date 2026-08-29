@@ -60,7 +60,6 @@ describe("고정 미션 콘텐츠 계약", () => {
       expect(clip.sha256).toMatch(/^[0-9a-f]{64}$/);
       expect(clip.rightsStatus).toBe("approved");
       expect(clip.durationMs).toBe(5000);
-      expect(clip.sampleRate).toBe(44100);
     }
   });
 

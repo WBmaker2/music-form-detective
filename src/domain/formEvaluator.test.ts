@@ -6,7 +6,7 @@ import {
   evaluateFormOrder,
   validateAudioManifest,
 } from "./formEvaluator";
-import type { AudioManifest, ClipMeta } from "./types";
+import type { AudioManifest, ClipMeta, FormMission, MissionId, SectionIdentity } from "./types";
 
 function clip(id: string, section: ClipMeta["sectionIdentity"], overrides: Partial<ClipMeta> = {}): ClipMeta {
   return {
@@ -55,7 +55,7 @@ describe("AA 판정 4건", () => {
   });
 
   it("AA와 AB를 모두 수용하는 미션에서 [A2,A2]+AA는 수용된다", () => {
-    const mission = { ...getMission("form-same-01"), id: "form-same-01", acceptedFormIds: ["AA", "AB"] as const };
+    const mission: FormMission = { ...getMission("form-same-01"), acceptedFormIds: ["AA", "AB"] };
     const result = evaluateFormOrder("AA", ["A2", "A2"], mission);
     expect(result.accepted).toBe(true);
   });
@@ -291,7 +291,7 @@ describe("validateAudioManifest 거부 6건", () => {
 
 describe("여섯 미션 통합 재현", () => {
   it("컴포넌트 없이 순수 함수만으로 각 미션의 수용 결과를 재현한다", () => {
-    const cases: Array<[string, "AA" | "AB" | "ABA" | "ABB", string[]]> = [
+    const cases: Array<[MissionId, "AA" | "AB" | "ABA" | "ABB", SectionIdentity[]]> = [
       ["form-same-01", "AA", ["A1", "A1"]],
       ["form-contrast-02", "AB", ["A1", "B1"]],
       ["form-ab-03", "AB", ["A1", "B1"]],
@@ -300,7 +300,7 @@ describe("여섯 미션 통합 재현", () => {
       ["form-rebuild-06", "ABA", ["A3", "B3", "A3"]],
     ];
     for (const [missionId, form, order] of cases) {
-      const mission = getMission(missionId as never);
+      const mission = getMission(missionId);
       const orderResult = evaluateFormOrder(form, order, mission);
       const evidenceResult = evaluateEvidence(mission.validEvidenceIds.slice(0, 1), mission.validEvidenceIds);
       expect(orderResult.accepted).toBe(true);
