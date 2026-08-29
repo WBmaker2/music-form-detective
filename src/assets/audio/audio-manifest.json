@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "sourceNote": "구현 계획 §4.1 고정 note-event fixture(2026-08-28)로부터 결정론적 합성",
+  "tempoBpm": 96,
+  "sampleRate": 44100,
+  "channels": 1,
+  "bitsPerSample": 16,
+  "durationMs": 5000,
+  "clips": [
+    {
+      "id": "clip-a1",
+      "fileName": "a1.wav",
+      "sectionIdentity": "A1",
+      "melodyPatternId": "mel-a1",
+      "rhythmPatternId": "rhy-a1",
+      "durationMs": 5000,
+      "beats": 8,
+      "sampleRate": 44100,
+      "synthesis": "sine-harmonics-v1",
+      "rightsStatus": "approved",
+      "sha256": "1900caecb5cb3ae432a9f4d7c16f123d71120cb69a6af67a081db74fed056a62"
+    },
+    {
+      "id": "clip-b1",
+      "fileName": "b1.wav",
+      "sectionIdentity": "B1",
+      "melodyPatternId": "mel-b1",
+      "rhythmPatternId": "rhy-b1",
+      "durationMs": 5000,
+      "beats": 8,
+      "sampleRate": 44100,
+      "synthesis": "sine-harmonics-v1",
+      "rightsStatus": "approved",
+      "sha256": "57b1f221859f0644b61725f33fd0d326f44255db087f36d69815a8ee4358144f"
+    },
+    {
+      "id": "clip-a2",
+      "fileName": "a2.wav",
+      "sectionIdentity": "A2",
+      "melodyPatternId": "mel-a2",
+      "rhythmPatternId": "rhy-a2",
+      "durationMs": 5000,
+      "beats": 8,
+      "sampleRate": 44100,
+      "synthesis": "sine-harmonics-v1",
+      "rightsStatus": "approved",
+      "sha256": "a9c20c0021dbb38c0fda863703f09ac80e3202ed14bcbbfbfa4dd648fa9d5a14"
+    },
+    {
+      "id": "clip-b2",
+      "fileName": "b2.wav",
+      "sectionIdentity": "B2",
+      "melodyPatternId": "mel-b2",
+      "rhythmPatternId": "rhy-b2",
+      "durationMs": 5000,
+      "beats": 8,
+      "sampleRate": 44100,
+      "synthesis": "sine-harmonics-v1",
+      "rightsStatus": "approved",
+      "sha256": "47e89c934883411509a74b1a2153dde9c246ddecbc1b3f53f8ed4ed2ea589549"
+    },
+    {
+      "id": "clip-a3",
+      "fileName": "a3.wav",
+      "sectionIdentity": "A3",
+      "melodyPatternId": "mel-a3",
+      "rhythmPatternId": "rhy-a3",
+      "durationMs": 5000,
+      "beats": 8,
+      "sampleRate": 44100,
+      "synthesis": "sine-harmonics-v1",
+      "rightsStatus": "approved",
+      "sha256": "7b25c3ca809c647fc385493affe6dc2607efd8b0f7162a0cb880d59750a927e1"
+    },
+    {
+      "id": "clip-b3",
+      "fileName": "b3.wav",
+      "sectionIdentity": "B3",
+      "melodyPatternId": "mel-b3",
+      "rhythmPatternId": "rhy-b3",
+      "durationMs": 5000,
+      "beats": 8,
+      "sampleRate": 44100,
+      "synthesis": "sine-harmonics-v1",
+      "rightsStatus": "approved",
+      "sha256": "63da4789293b252408915d9ab2e995c250861c4108947941002c8853ad7a3fbf"
+    }
+  ]
+}
