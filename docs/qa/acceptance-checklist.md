@@ -30,6 +30,6 @@
 
 - [x] npm run verify 전체 통과 (2026-08-29)
 - [x] 사용자의 별도 출시 승인 — 2026-08-29 "모두 승인"
-- [ ] git remote 생성·push (WBmaker2/music-form-detective, main)
-- [ ] GitHub Actions 성공 후 https://wbmaker2.github.io/music-form-detective/ 확인
-- [ ] HVC 등록·갤러리 동기화 — 공개 확인 후 별도 단계
+- [x] git remote 생성·push (WBmaker2/music-form-detective, main)
+- [x] GitHub Actions 성공 후 https://wbmaker2.github.io/music-form-detective/ 확인 (run 33227830117·33227830119, scripts/verify-live.mjs 통과)
+- [ ] HVC 등록·갤러리 동기화 — 공개 확인 완료, 관리자 인증 필요 (docs/release-evidence.md 안내)
