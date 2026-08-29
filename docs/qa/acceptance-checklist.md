@@ -32,4 +32,4 @@
 - [x] 사용자의 별도 출시 승인 — 2026-08-29 "모두 승인"
 - [x] git remote 생성·push (WBmaker2/music-form-detective, main)
 - [x] GitHub Actions 성공 후 https://wbmaker2.github.io/music-form-detective/ 확인 (run 33227830117·33227830119, scripts/verify-live.mjs 통과)
-- [ ] HVC 등록·갤러리 동기화 — 공개 확인 완료, 관리자 인증 필요 (docs/release-evidence.md 안내)
+- [x] HVC 등록·갤러리 동기화 — 완료(2026-08-29). 관리자 등록 + Sync Static Gallery(run 33228630872) + vibehong.shop 반영 확인. 자동화에 쓴 관리자 비밀번호는 채팅에 노출되었으므로 Vercel `ADMIN_PASSWORD_HASH` 갱신 권고.

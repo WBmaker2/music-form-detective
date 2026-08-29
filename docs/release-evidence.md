@@ -41,8 +41,9 @@
 ## 남은 단계
 
 - [x] **교과·음원 검수**: 2026-08-29 프로젝트 소유자(WBmaker2) "모두 승인". 여섯 미션 `reviewStatus`는 `approved`(docs/content-review.md).
-- [ ] **HVC 관리자 등록과 정적 갤러리 동기화**: 공개 앱 확인이 끝났으므로 HVC 관리자 화면(관리자 인증 필요)에서 앱을 등록한 뒤 `수정 사항 동기화` 버튼으로 정적 갤러리 워크플로를 실행한다. 등록 URL: https://wbmaker2.github.io/music-form-detective/
-- [ ] vibehong.shop 확인 링크는 HVC 등록 후 제공된다: https://www.vibehong.shop/
+- [x] **HVC 관리자 등록과 정적 갤러리 동기화**: 2026-08-29 완료. 관리자 작업실에서 앱 등록(제목·소개·URL·GitHub·태그·썸네일·학년 밴드 3-4/5-6) 후 Sync Static Gallery 워크플로(run 33228630872, **success**)로 스냅샷 커밋(`chore: sync static gallery`, vibecoding-lab `3817074`)·푸시·Vercel 배포까지 확인.
+- [x] vibehong.shop 갤러리 반영 확인: https://www.vibehong.shop/ 에 "악곡 구조 탐정실" 노출.
+- 권고: 자동화에 사용된 관리자 비밀번호가 채팅에 노출되었으므로 Vercel 환경 변수 `ADMIN_PASSWORD_HASH`를 새 값으로 갱신할 것.
 
 ## 재배포 방법
 
