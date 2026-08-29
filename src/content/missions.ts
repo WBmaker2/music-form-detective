@@ -38,7 +38,7 @@ const MISSION_BY_ID: Readonly<Record<MissionId, FormMission>> = {
     formChoices: ["AA", "AB"],
     validEvidenceIds: ["ev-same-rhythm-melody"],
     sourceNote: "구현 계획 §4.1 고정 fixture — A1 동일 반복(AA), 2026-08-28",
-    reviewStatus: "pending",
+    reviewStatus: "approved",
     misconceptionGuard: "소리가 조금 다르게 느껴져도 리듬과 음높이 흐름이 같으면 같은 구간이에요.",
   },
   "form-contrast-02": {
@@ -51,7 +51,7 @@ const MISSION_BY_ID: Readonly<Record<MissionId, FormMission>> = {
     formChoices: ["AA", "AB"],
     validEvidenceIds: ["ev-rhythm-differs", "ev-melody-differs"],
     sourceNote: "구현 계획 §4.1 고정 fixture — A1과 대조 B1, 2026-08-28",
-    reviewStatus: "pending",
+    reviewStatus: "approved",
     misconceptionGuard: "악기 소리가 같게 느껴져도 리듬과 음높이 흐름을 다시 들어 보세요.",
   },
   "form-ab-03": {
@@ -64,7 +64,7 @@ const MISSION_BY_ID: Readonly<Record<MissionId, FormMission>> = {
     formChoices: ["AA", "AB"],
     validEvidenceIds: ["ev-rhythm-differs", "ev-melody-differs"],
     sourceNote: "구현 계획 §4.1 고정 fixture — A1 뒤 B1(AB), 2026-08-28",
-    reviewStatus: "pending",
+    reviewStatus: "approved",
     misconceptionGuard: "두 구간이 다르면 틀린 게 아니에요. 대조는 구조의 재료예요.",
   },
   "form-aba-04": {
@@ -77,7 +77,7 @@ const MISSION_BY_ID: Readonly<Record<MissionId, FormMission>> = {
     formChoices: ["ABA", "ABB"],
     validEvidenceIds: ["ev-return-first"],
     sourceNote: "구현 계획 §4.1 고정 fixture — A2-B2-A2(ABA), 2026-08-28",
-    reviewStatus: "pending",
+    reviewStatus: "approved",
     misconceptionGuard: "끝이 처음과 같은지는 악기 소리가 아니라 구간의 리듬과 음높이로 확인해요.",
   },
   "form-choice-05": {
@@ -93,7 +93,7 @@ const MISSION_BY_ID: Readonly<Record<MissionId, FormMission>> = {
     formChoices: ["ABA", "ABB"],
     validEvidenceIds: ["ev-return-first", "ev-no-return"],
     sourceNote: "구현 계획 §4.1 고정 fixture — ABA·ABB 두 배열 비교, 2026-08-28",
-    reviewStatus: "pending",
+    reviewStatus: "approved",
     misconceptionGuard: "여러 번 들어도 괜찮아요. 처음 구간이 돌아오는지에 집중해요.",
   },
   "form-rebuild-06": {
@@ -109,7 +109,7 @@ const MISSION_BY_ID: Readonly<Record<MissionId, FormMission>> = {
     formChoices: ["ABA", "ABB"],
     validEvidenceIds: ["ev-return-first", "ev-rhythm-differs"],
     sourceNote: "구현 계획 §4.1 고정 fixture — 섞인 A3·B3·A3 복원, 2026-08-28",
-    reviewStatus: "pending",
+    reviewStatus: "approved",
     misconceptionGuard: "섞인 순서를 그대로 믿지 말고, 처음으로 돌아오는 배열을 찾아 보세요.",
   },
 };

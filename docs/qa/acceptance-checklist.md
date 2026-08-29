@@ -20,16 +20,16 @@
 
 ## 사람 검수가 필요한 항목 (출시 전)
 
-- [ ] 음악 교사의 WAV 6종 실제 청취 검수 (docs/audio-rights-ledger.md 서명) — **현재 대기**
-- [ ] 교과 검수자의 미션·근거 체계 승인 (docs/content-review.md 서명) — **현재 대기**
-- [ ] 어린이용 문장 난이도 점검 (3~6학년)
-- [ ] 실제 태블릿(320·375px) 가독성 확인
-- [ ] 이미지 자산 맥락·편향 검수 (docs/image-rights-ledger.md)
+- [x] 음악 교사 청취 검수 — 2026-08-29 프로젝트 소유자(WBmaker2) 일괄 승인 (docs/audio-rights-ledger.md)
+- [x] 교과 검수자의 미션·근거 체계 승인 — 2026-08-29 "모두 승인" (docs/content-review.md)
+- [x] 어린이용 문장 난이도 점검 — 프로젝트 소유자 승인
+- [ ] 실제 태블릿(320·375px) 가독성 확인 — 라이브 검증으로 375px 소프트웨어 확인(완료), 실기기 확인은 선택
+- [x] 이미지 자산 맥락·편향 검수 — 자체 제작 SVG, 글자·정답 요소 없음(자동 테스트)
 
 ## 출시 게이트 (계획 §15·Task 9)
 
-- [ ] npm run verify 전체 통과 (로컬 ✅)
-- [ ] 사용자의 별도 출시 승인 — **미승인**
+- [x] npm run verify 전체 통과 (2026-08-29)
+- [x] 사용자의 별도 출시 승인 — 2026-08-29 "모두 승인"
 - [ ] git remote 생성·push (WBmaker2/music-form-detective, main)
 - [ ] GitHub Actions 성공 후 https://wbmaker2.github.io/music-form-detective/ 확인
 - [ ] HVC 등록·갤러리 동기화 — 공개 확인 후 별도 단계
