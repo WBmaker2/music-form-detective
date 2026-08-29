@@ -1,4 +1,4 @@
-import { useMemo, type Ref } from "react";
+import { useEffect, useMemo, type Ref } from "react";
 import { AUDIO_MANIFEST, CLIP_URLS } from "../../audio/clipAssets";
 import { useClipPlayer, type QueueItem } from "../../audio/useClipPlayer";
 import { MISSION_IDS, getMission } from "../../content/missions";
@@ -29,6 +29,11 @@ export function ListeningWorkbench({
   const mission = getMission(MISSION_IDS[state.missionIndex]);
   const response = state.responses[mission.id];
   const player = useClipPlayer();
+
+  // 미션이 바뀌면 이전 미션의 재생을 멈춘다.
+  useEffect(() => {
+    player.stop();
+  }, [mission.id, player.stop]);
 
   const clipIdBySection = useMemo(() => {
     const map = new Map<string, string>();

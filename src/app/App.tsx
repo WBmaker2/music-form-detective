@@ -1,7 +1,8 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import { EntranceScreen } from "../features/music-form/EntranceScreen";
+import { ListeningWorkbench } from "../features/music-form/ListeningWorkbench";
 import { LearningReport } from "../features/report/LearningReport";
-import { MISSIONS, MISSION_IDS, getMission } from "../content/missions";
+import { MISSIONS } from "../content/missions";
 import { validateMissionManifestLinks, validateMissions } from "../content/validateContent";
 import { validateAudioManifest } from "../domain/formEvaluator";
 import type { AudioManifest } from "../domain/types";
@@ -36,9 +37,6 @@ export function App({ manifest }: AppProps) {
     headingRef.current?.focus();
     headingRef.current?.scrollIntoView();
   }, [state.step, state.missionIndex]);
-
-  const mission = getMission(MISSION_IDS[state.missionIndex]);
-  const missionNumber = state.missionIndex + 1;
 
   return (
     <div className="mfd-app">
@@ -76,13 +74,12 @@ export function App({ manifest }: AppProps) {
           ) : state.step === "REPORT" ? (
             <LearningReport state={state} dispatch={dispatch} headingRef={headingRef} />
           ) : (
-            <section aria-labelledby="mfd-mission-heading" className="mfd-workbench">
-              <h1 id="mfd-mission-heading" ref={headingRef} tabIndex={-1}>
-                미션 {missionNumber} · {mission.title}
-              </h1>
-              <p>{mission.prompt}</p>
-              <p className="mfd-step-hint">단계: {state.step}</p>
-            </section>
+            <ListeningWorkbench
+              state={state}
+              dispatch={dispatch}
+              headingRef={headingRef}
+              manifest={audioManifest}
+            />
           )}
         </ErrorBoundary>
       </main>
