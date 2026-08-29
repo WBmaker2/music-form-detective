@@ -1,4 +1,5 @@
 import type { FormMission } from "../../domain/types";
+import deskImage from "../../assets/generated/music-detective-desk.svg";
 
 interface EntranceScreenProps {
   readonly headingRef: React.Ref<HTMLHeadingElement>;
@@ -12,6 +13,14 @@ export function EntranceScreen({ headingRef, missions, onStart }: EntranceScreen
       <h1 id="mfd-entrance-title" ref={headingRef} tabIndex={-1}>
         악곡 구조 탐정실
       </h1>
+      <img
+        src={deskImage}
+        alt=""
+        aria-hidden="true"
+        className="mfd-desk-image"
+        width="800"
+        height="450"
+      />
       <p className="mfd-lead">
         짧은 음악 조각을 들으며 두 소리가 <strong>같은지, 다른지, 다시 돌아오는지</strong> 찾아 보세요. 귀를 키우는
         음악 탐정 활동이에요.

@@ -79,6 +79,29 @@ a:focus-visible,
   outline-offset: 2px;
 }
 
+.mfd-desk-image {
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  display: block;
+  margin: 0 auto 16px;
+  border-radius: var(--mfd-radius);
+  border: 2px solid var(--mfd-line);
+}
+
+/* 스크린 리더 전용 텍스트 */
+.mfd-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 .mfd-start-button {
   font-size: 1.15rem;
   padding: 14px 26px;
