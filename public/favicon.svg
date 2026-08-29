@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="악곡 구조 탐정실">
+  <rect width="64" height="64" rx="14" fill="#fff6ea" />
+  <circle cx="28" cy="28" r="15" fill="none" stroke="#2b5fc7" stroke-width="5" />
+  <line x1="39" y1="39" x2="52" y2="52" stroke="#2b5fc7" stroke-width="7" stroke-linecap="round" />
+  <path d="M28 21v12" stroke="#e2732c" stroke-width="3" stroke-linecap="round" />
+  <path d="M28 21l8 -3v12" fill="none" stroke="#e2732c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="25.5" cy="34.5" r="4" fill="#e2732c" />
+</svg>
