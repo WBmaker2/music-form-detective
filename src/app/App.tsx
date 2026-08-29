@@ -1,5 +1,6 @@
 import { useEffect, useReducer, useRef, useState } from "react";
 import { EntranceScreen } from "../features/music-form/EntranceScreen";
+import { LearningReport } from "../features/report/LearningReport";
 import { MISSIONS, MISSION_IDS, getMission } from "../content/missions";
 import { validateMissionManifestLinks, validateMissions } from "../content/validateContent";
 import { validateAudioManifest } from "../domain/formEvaluator";
@@ -73,12 +74,7 @@ export function App({ manifest }: AppProps) {
           ) : state.step === "INTRO" ? (
             <EntranceScreen headingRef={headingRef} missions={MISSIONS} onStart={() => dispatch({ type: "START" })} />
           ) : state.step === "REPORT" ? (
-            <section aria-labelledby="mfd-report-heading">
-              <h1 id="mfd-report-heading" ref={headingRef} tabIndex={-1}>
-                탐정 기록 보고서
-              </h1>
-              <p>결과 기록 화면은 곧 이어집니다.</p>
-            </section>
+            <LearningReport state={state} dispatch={dispatch} headingRef={headingRef} />
           ) : (
             <section aria-labelledby="mfd-mission-heading" className="mfd-workbench">
               <h1 id="mfd-mission-heading" ref={headingRef} tabIndex={-1}>

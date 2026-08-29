@@ -23,7 +23,7 @@ function PlayingStatus({ show, text }: { readonly show: boolean; readonly text: 
   );
 }
 
-function TileRow({ sections }: { readonly sections: readonly string[] }) {
+export function TileRow({ sections }: { readonly sections: readonly string[] }) {
   return (
     <ol className="mfd-tile-row">
       {sections.map((section, index) => (

@@ -1,0 +1,35 @@
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 15mm;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  /* 제어 버튼·도구·대화상자는 인쇄물에 남지 않는다 */
+  .mfd-header,
+  .mfd-a11y-toolbar,
+  .mfd-print-hide,
+  .mfd-dialog-overlay {
+    display: none !important;
+  }
+
+  .mfd-report,
+  .mfd-report * {
+    color: #000000 !important;
+    background: #ffffff !important;
+    border-color: #000000 !important;
+    box-shadow: none !important;
+  }
+
+  .mfd-report {
+    max-width: 100%;
+  }
+
+  .mfd-report-card {
+    break-inside: avoid;
+  }
+}
