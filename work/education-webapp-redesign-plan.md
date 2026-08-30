@@ -1,6 +1,6 @@
 # 악곡 구조 탐정실 전체 리디자인 계획
 
-상태: **리디자인 구현·자동 검증·브라우저 검토 완료 / 배포 미실행**
+상태: **리디자인 구현·자동 검증·브라우저 검토·GitHub Pages 배포 완료**
 작성일: 2026-08-30
 대상: `/Volumes/ External Drive 256G/Dev2/codex/music-form-detective`
 
@@ -200,3 +200,4 @@ git diff --check
 - 변경 대상의 최종 `detect.mjs --json src` 결과는 `[]`입니다.
 - 별도 macOS Chromium E2E는 `MachPortRendezvous … Permission denied` 환경 제한으로 정식 통과 증거를 만들지 않았습니다. 이 상태는 앱 기능 통과로 해석하지 않습니다.
 - 현재 프로젝트 전용 로컬 미리보기: [악곡 구조 탐정실](http://127.0.0.1:5176/). 외부 배포 주소가 아니며 현재 작업 세션에서 확인하는 링크입니다.
+- 공개 Pages 결과: [악곡 구조 탐정실](https://wbmaker2.github.io/music-form-detective/). 2026-08-30 `07416c4` 기준 배포와 공개 6개 미션 흐름을 확인했습니다.

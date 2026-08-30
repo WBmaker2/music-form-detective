@@ -2,7 +2,20 @@
 
 배포는 사용자의 별도 출시 승인(2026-08-29 채팅 **"모두 승인"**) 후 진행되었다. 이 승인에는 여섯 합성 음원의 생성·교육적 사용과 교과·문구 검수의 일괄 승인이 포함된다(docs/content-review.md, docs/audio-rights-ledger.md).
 
-## 배포 정보
+## 최신 리디자인 배포 (2026-08-30)
+
+| 항목 | 값 |
+|---|---|
+| 저장소 | [WBmaker2/music-form-detective](https://github.com/WBmaker2/music-form-detective) |
+| 브랜치 | `main` |
+| 배포 커밋 | [`07416c4`](https://github.com/WBmaker2/music-form-detective/commit/07416c4c84443b4621cb549fcbe108d3b11032b5) `test: align keyboard e2e with icon status` |
+| CI 워크플로 | [run 33294885004](https://github.com/WBmaker2/music-form-detective/actions/runs/33294885004) — **success** |
+| Deploy 워크플로 | [run 33294884999](https://github.com/WBmaker2/music-form-detective/actions/runs/33294884999) — **success** |
+| 공개 앱 | [https://wbmaker2.github.io/music-form-detective/](https://wbmaker2.github.io/music-form-detective/) |
+
+공개 URL에서 `lang=ko`, 제목 `악곡 구조 탐정실`, `/music-form-detective/` 하위 경로 자산을 확인했습니다. in-app Browser 375×812에서 6개 미션을 완주했고, 보고서 카드 6개·가로 넘침 0px·콘솔 오류 0건을 확인했습니다.
+
+## 이전 배포 정보 (2026-08-29)
 
 | 항목 | 값 |
 |---|---|

@@ -1,7 +1,7 @@
 # 악곡 구조 탐정실 리디자인 실행 보고서
 
 보고일: 2026-08-30
-결과: **전체 리디자인 구현 완료 / 자동 검증·in-app Browser 검토 완료 / 배포 미실행**
+결과: **전체 리디자인 구현·GitHub Pages 배포 완료 / 자동 검증·공개 URL 검토 완료**
 
 ## 먼저 확인한 규칙과 계획
 
@@ -57,12 +57,14 @@
 - 1280×720 결과: `clientWidth=1265`, `scrollWidth=1265`; 결과 카드가 2열로 배치됩니다.
 - 모션 감소 토글 후 `html.mfd-reduce-motion`이 활성화되고 `gi-pulse`·단계 전환 애니메이션이 정지했습니다.
 - 현재 프로젝트 전용 로컬 미리보기: [악곡 구조 탐정실](http://127.0.0.1:5176/). 외부 배포 주소가 아니며 현재 작업 세션에서 확인하는 링크입니다.
+- 공개 Pages URL: [https://wbmaker2.github.io/music-form-detective/](https://wbmaker2.github.io/music-form-detective/). 375px에서 6개 미션 완주, 보고서 카드 6개, 가로 넘침 0px, 콘솔 오류 0건을 확인했습니다.
 
 ## 아직 별도 증거로 남은 항목
 
 - macOS Chromium의 Playwright CLI와 `npm run test:e2e`는 기존 실행에서 `MachPortRendezvous … Permission denied`로 브라우저 시작 단계가 실패했습니다. 이 환경 제한을 앱 기능 통과나 실패로 과장하지 않았고, in-app Browser 검토 결과와 분리했습니다.
+- GitHub Actions `CI`(run 33294885004)와 `Deploy to GitHub Pages`(run 33294884999)는 `07416c4` 기준 모두 성공했습니다. Actions 로그의 Node.js 20 deprecation annotation은 경고이며 작업 결과에는 영향을 주지 않았습니다.
 - VoiceOver 검증은 프로젝트 규칙에 따라 실행하지 않았습니다.
 - 실제 iOS/Android 기기, 실제 교사·학습자 수용 검토는 실행하지 않았습니다.
-- 커밋·푸시·GitHub Pages 배포·HVC 등록은 요청되지 않아 실행하지 않았습니다. 따라서 배포 URL은 아직 없습니다.
+- HVC 등록·갤러리 동기화는 이번 요청에 포함되지 않아 별도로 실행하지 않았습니다.
 
 상세 계획은 [`work/education-webapp-redesign-plan.md`](./education-webapp-redesign-plan.md), 초기·최종 감사는 [`work/education-webapp-redesign-audit.md`](./education-webapp-redesign-audit.md), 자산 판단은 [`work/education-webapp-redesign-assets.md`](./education-webapp-redesign-assets.md)에 남겼습니다.
