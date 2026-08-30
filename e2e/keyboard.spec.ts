@@ -38,7 +38,7 @@ test("키보드만으로 한 미션의 재생·비교·배열·근거를 끝낸�
   const confirmOrder = page.getByRole("button", { name: "이 순서로 정했어요" });
   await confirmOrder.focus();
   await page.keyboard.press("Space");
-  await expect(page.getByText("순서를 정했어요 ✓")).toBeVisible();
+  await expect(page.getByText("순서를 정했어요", { exact: true })).toBeVisible();
   const goPlayAll = page.getByRole("button", { name: "전체로 듣기" });
   await goPlayAll.focus();
   await page.keyboard.press("Enter");
