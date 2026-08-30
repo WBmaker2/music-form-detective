@@ -1,43 +1,83 @@
 :root {
-  --mfd-paper: #fff6ea;
-  --mfd-paper-soft: #fffdf7;
-  --mfd-ink: #2b2118;
-  --mfd-ink-soft: #5c5044;
-  --mfd-accent: #2b5fc7;
-  --mfd-accent-dark: #1d4ed8;
-  --mfd-accent-soft: #e3ecff;
-  --mfd-orange: #e2732c;
-  --mfd-orange-soft: #ffe8d4;
-  --mfd-success: #1f7a3d;
-  --mfd-success-soft: #e0f3e7;
-  --mfd-warn: #a35a00;
-  --mfd-warn-soft: #fff1dc;
-  --mfd-line: #e5d9c6;
-  --mfd-focus: #1d4ed8;
-  --mfd-radius: 14px;
-  --mfd-radius-small: 9px;
-  --mfd-shadow: 0 6px 18px rgba(43, 33, 24, 0.08);
+  --mfd-paper: #f8fafc;
+  --mfd-paper-soft: #f1f3f5;
+  --mfd-surface: #ffffff;
+  --mfd-ink: #0f172a;
+  --mfd-ink-soft: #475569;
+  --mfd-accent: #1e3a5f;
+  --mfd-accent-dark: #172f4d;
+  --mfd-accent-soft: #e8eef6;
+  --mfd-secondary: #2563eb;
+  --mfd-orange: #b45309;
+  --mfd-orange-soft: #fff7ed;
+  --mfd-success: #047857;
+  --mfd-success-soft: #ecfdf5;
+  --mfd-warn: #92400e;
+  --mfd-warn-soft: #fffbeb;
+  --mfd-danger: #b91c1c;
+  --mfd-line: #d8e0ea;
+  --mfd-focus: #2563eb;
+  --mfd-radius: 16px;
+  --mfd-radius-small: 12px;
+  --mfd-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+  --mfd-shadow-small: 0 2px 8px rgba(15, 23, 42, 0.07);
+  --mfd-content-width: 72rem;
+  --mfd-header-offset: 24px;
+  --mfd-transition: 180ms ease;
+  --mfd-font-display: ui-rounded, "SF Pro Rounded", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --mfd-font-body: ui-sans-serif, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
 }
 
 html {
   font-size: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--mfd-header-offset);
 }
+
 html.mfd-text-large {
   font-size: 112.5%;
 }
+
 html.mfd-text-xlarge {
   font-size: 125%;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 body {
+  min-width: 0;
   margin: 0;
   background: var(--mfd-paper);
   color: var(--mfd-ink);
-  font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
-  line-height: 1.6;
+  font-family: var(--mfd-font-body);
   font-size: 1rem;
+  line-height: 1.6;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: #bfdbfe;
+  color: var(--mfd-ink);
+}
+
+.mfd-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: middle;
 }

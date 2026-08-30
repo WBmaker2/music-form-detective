@@ -21,7 +21,7 @@ export function App({ manifest }: AppProps) {
   const [state, dispatch] = useReducer(sessionReducer, undefined, createInitialSessionState);
   const [restartAsked, setRestartAsked] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const firstRender = useRef(true);
+  const previousLocation = useRef(`${state.step}:${state.missionIndex}`);
 
   const audioManifest = manifest ?? AUDIO_MANIFEST;
   const unlocked =
@@ -30,18 +30,23 @@ export function App({ manifest }: AppProps) {
     validateMissionManifestLinks(MISSIONS, audioManifest).length === 0;
 
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
-    }
+    const location = `${state.step}:${state.missionIndex}`;
+    if (previousLocation.current === location) return;
+    previousLocation.current = location;
     headingRef.current?.focus();
     headingRef.current?.scrollIntoView();
   }, [state.step, state.missionIndex]);
 
   return (
     <div className="mfd-app">
+      <a className="mfd-skip-link" href="#main-content">
+        본문으로 건너뛰기
+      </a>
       <header className="mfd-header">
-        <p className="mfd-app-name">악곡 구조 탐정실</p>
+        <div className="mfd-header-brand">
+          <p className="mfd-app-name">악곡 구조 탐정실</p>
+          <span className="mfd-header-tagline">듣고 · 비교하고 · 기록하기</span>
+        </div>
         <div className="mfd-header-tools">
           <AccessibilityToolbar />
           {state.step !== "INTRO" && unlocked && (
@@ -57,7 +62,7 @@ export function App({ manifest }: AppProps) {
         </div>
       </header>
 
-      <main className="mfd-main">
+      <main id="main-content" className="mfd-main" tabIndex={-1}>
         <ErrorBoundary>
           {!unlocked ? (
             <section className="mfd-locked" role="alert">
@@ -65,8 +70,7 @@ export function App({ manifest }: AppProps) {
                 활동이 잠겼어요
               </h1>
               <p>
-                소리 파일과 학습 자료를 확인하지 못했어요. 활동이 잠겼어요. 파일을 다시 확인한 뒤 선생님께
-                말씀해 주세요.
+                소리 파일과 학습 자료를 확인하지 못했어요. 파일을 다시 확인한 뒤 선생님께 말씀해 주세요.
               </p>
             </section>
           ) : state.step === "INTRO" ? (

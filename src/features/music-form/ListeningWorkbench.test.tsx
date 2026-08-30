@@ -153,6 +153,20 @@ describe("근거·수정 단계", () => {
     expect(screen.getByRole("heading", { name: /달라진 점 찾기/ })).toBeInTheDocument();
   });
 
+  it("현재 미션에 맞는 근거만 보여 준다", async () => {
+    await start();
+    const user = userEvent.setup();
+    await listenAllSlots();
+    await answerCompare("같은 구간이에요");
+    await user.click(screen.getByRole("button", { name: "이 순서로 정했어요" }));
+    await user.click(screen.getByRole("button", { name: "전체로 듣기" }));
+    await user.click(screen.getByRole("button", { name: "근거 고르기" }));
+
+    expect(screen.getAllByRole("checkbox")).toHaveLength(1);
+    expect(screen.getByRole("checkbox", { name: /리듬과 음높이 흐름이 같아요/ })).toBeInTheDocument();
+    expect(screen.queryByRole("checkbox", { name: /돌아오지 않았어요/ })).not.toBeInTheDocument();
+  });
+
   it("거부되면 정답을 공개하지 않고 한 번의 수정 기회를 준다", async () => {
     await start();
     const user = userEvent.setup();

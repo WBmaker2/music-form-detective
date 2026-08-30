@@ -1,4 +1,5 @@
 import type { SessionStep } from "../domain/types";
+import { CheckIcon } from "./Icons";
 
 const STEP_LABELS: readonly (readonly [SessionStep, string])[] = [
   ["LISTEN_A", "첫 소리 듣기"],
@@ -31,8 +32,13 @@ export function ProgressSteps({ missionIndex, step }: ProgressStepsProps) {
               currentIndex >= 0 && index < currentIndex ? " is-done" : ""
             }`}
           >
-            <span aria-hidden="true">{key === step ? "▶ " : ""}</span>
-            {label}
+            <span className="mfd-progress-dot" aria-hidden="true">
+              {index < currentIndex ? <CheckIcon size={14} /> : index + 1}
+            </span>
+            <span className="mfd-progress-label">{label}</span>
+            <span className="mfd-progress-state" aria-hidden="true">
+              {key === step ? "현재" : index < currentIndex ? "완료" : ""}
+            </span>
           </li>
         ))}
       </ol>

@@ -1,4 +1,4 @@
-/* 계획 §10: 필수 다음 행동(구간 비교하기·형식 확인)에만 맥박 애니메이션을 쓴다. */
+/* 필수 다음 행동인 구간 비교하기·형식 확인에만 맥박 강조를 쓴다. */
 .gi-pulse {
   animation: gi-pulse-keyframes 1.6s ease-in-out infinite;
 }
@@ -6,30 +6,31 @@
 @keyframes gi-pulse-keyframes {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(43, 95, 199, 0.55);
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.44);
   }
+
   50% {
-    box-shadow: 0 0 0 8px rgba(43, 95, 199, 0);
+    box-shadow: 0 0 0 8px rgba(37, 99, 235, 0);
   }
 }
 
-/* 이동 장식: 단계 전환 시 화면 살짝 떠오르기 */
+/* 단계 교체의 원인과 결과만 짧게 연결한다. */
 .mfd-step-enter {
-  animation: mfd-step-fade 0.35s ease-out;
+  animation: mfd-step-fade 0.32s ease-out;
 }
 
 @keyframes mfd-step-fade {
   from {
-    opacity: 0.4;
+    opacity: 0.45;
     transform: translateY(6px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* 축소 모션: OS 설정 또는 앱 안 토글. 맥박·이동을 없애고 3px 고정 외곽선으로 대체한다. */
 @media (prefers-reduced-motion: reduce) {
   .gi-pulse {
     animation: none;
@@ -41,7 +42,13 @@
     animation: none;
   }
 
-  * {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;

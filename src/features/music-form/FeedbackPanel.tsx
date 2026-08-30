@@ -12,6 +12,7 @@ export function FeedbackPanel({ mission, lastAttempt, revisionCount, onRevise }:
   if (!lastAttempt || lastAttempt.accepted) return null;
   return (
     <div className="mfd-feedback" role="status">
+      <h2>한 번 더 살펴볼까요?</h2>
       <p>지금 기록이 검수된 근거와 어긋나는 것 같아요. 소리를 다시 들어 볼 수 있어요.</p>
       <p className="mfd-feedback-hint">들을 때 힌트: {mission.misconceptionGuard}</p>
       {revisionCount === 0 ? (

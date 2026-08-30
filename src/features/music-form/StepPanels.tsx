@@ -2,6 +2,7 @@ import { type ClipPlayer, type QueueItem } from "../../audio/useClipPlayer";
 import { EVIDENCE_CATALOG, FORM_LABELS } from "../../content/missions";
 import type { FormMission, SessionStep } from "../../domain/types";
 import type { MissionResponse, SessionAction } from "../../app/sessionReducer";
+import { ArrowIcon, CheckIcon } from "../../components/Icons";
 import { FeedbackPanel } from "./FeedbackPanel";
 
 export const ORDINALS = ["첫 번째", "두 번째", "세 번째"] as const;
@@ -17,7 +18,7 @@ export function letterOf(sectionId: string): string {
 
 function PlayingStatus({ show, text }: { readonly show: boolean; readonly text: string }) {
   return (
-    <p className="mfd-playing-status" aria-live="polite">
+    <p className={`mfd-playing-status${show ? " is-playing" : ""}`} aria-live="polite">
       {show ? text : ""}
     </p>
   );
@@ -114,15 +115,22 @@ export function ListenPanel({
               <button
                 type="button"
                 className="mfd-button mfd-button-primary"
+                aria-describedby={`slot-status-${slotIndex}`}
                 onClick={() => {
                   onPlayClip(slots[slotIndex], `slot-${slotIndex}`);
                   dispatch({ type: "MARK_LISTENED", slot: slotIndex });
                 }}
               >
                 {ORDINALS[slotIndex]} 소리 듣기
-                {listened ? " ✓" : ""}
+                {listened && (
+                  <span className="mfd-button-mark">
+                    <CheckIcon />
+                  </span>
+                )}
               </button>
-              <span className="mfd-slot-status">{listened ? "들었어요" : "아직 안 들었어요"}</span>
+              <span id={`slot-status-${slotIndex}`} className="mfd-slot-status">
+                {listened ? "들었어요" : "아직 안 들었어요"}
+              </span>
             </li>
           );
         })}
@@ -162,7 +170,7 @@ export function ComparePanel({
               onClick={() => dispatch({ type: "SET_COMPARE", answer: option.value })}
             >
               <span aria-hidden="true" className="mfd-choice-check">
-                {selected ? "✓" : "　"}
+                {selected ? <CheckIcon /> : null}
               </span>
               {option.label}
               {selected && <span className="mfd-selected-tag">선택됨</span>}
@@ -263,7 +271,7 @@ export function OrderPanel({
                 disabled={confirmed || index === 0}
                 onClick={() => dispatch({ type: "MOVE_TILE", from: index, to: index - 1 })}
               >
-                ←
+                <ArrowIcon direction="left" />
               </button>
               <button
                 type="button"
@@ -272,13 +280,21 @@ export function OrderPanel({
                 disabled={confirmed || index === response.tileOrder.length - 1}
                 onClick={() => dispatch({ type: "MOVE_TILE", from: index, to: index + 1 })}
               >
-                →
+                <ArrowIcon direction="right" />
               </button>
             </div>
           </li>
         ))}
       </ol>
-      <p>{confirmed ? "순서를 정했어요 ✓" : "정했으면 아래 버튼을 눌러요."}</p>
+      <p className={`mfd-order-status${confirmed ? " is-confirmed" : ""}`} role="status">
+        {confirmed ? (
+          <>
+            <CheckIcon /> 순서를 정했어요
+          </>
+        ) : (
+          "정했으면 아래 버튼을 눌러요."
+        )}
+      </p>
       <div className="mfd-panel-actions">
         <button
           type="button"
@@ -289,7 +305,7 @@ export function OrderPanel({
         </button>
         <button
           type="button"
-          className="mfd-button mfd-button-primary"
+          className="mfd-button mfd-button-secondary"
           onClick={() => dispatch({ type: "CONFIRM_ORDER" })}
           disabled={confirmed}
         >
@@ -325,7 +341,7 @@ export function PlayAllPanel({
       <TileRow sections={arrangement} />
       <button
         type="button"
-        className="mfd-button mfd-button-primary"
+        className="mfd-button mfd-button-secondary"
         onClick={() => onPlaySections(arrangement, "play-all")}
       >
         배열한 전체 듣기
@@ -371,7 +387,7 @@ export function EvidencePanel({
                 onClick={() => dispatch({ type: "CHOOSE_FORM", formId })}
               >
                 <span aria-hidden="true" className="mfd-choice-check">
-                  {selected ? "✓" : "　"}
+                  {selected ? <CheckIcon /> : null}
                 </span>
                 {FORM_LABELS[formId]}
                 {selected && <span className="mfd-selected-tag">선택됨</span>}
@@ -382,7 +398,7 @@ export function EvidencePanel({
       </fieldset>
       <fieldset className="mfd-option-fieldset">
         <legend>근거를 골라 보세요. 하나 이상 고를 수 있어요.</legend>
-        {EVIDENCE_CATALOG.map((evidence) => (
+        {EVIDENCE_CATALOG.filter((evidence) => mission.validEvidenceIds.includes(evidence.id)).map((evidence) => (
           <label key={evidence.id} className="mfd-evidence-item">
             <input
               type="checkbox"
