@@ -118,4 +118,12 @@ in-app Browser에서 로컬 변경본 `http://127.0.0.1:5186/`을 새로고침�
 학습자 takeaway: “소리를 먼저 듣고, 같은지·다른지·처음 구간이 돌아오는지 근거와 함께 기록한다.”
 다음 학습 행동: 보고서에서 원하는 미션의 `다시 보기`를 열어 배열과 근거를 설명하거나, 인쇄한 기록으로 선생님과 한 미션을 다시 들어 봅니다.
 
-이번 턴에는 커밋·푸시·배포를 실행하지 않았습니다. 기존 공개 HVC 확인용 결과는 [악곡 구조 탐정실 GitHub Pages](https://wbmaker2.github.io/music-form-detective/)이며, 이번 로컬 개선분은 별도 릴리스 전 상태입니다.
+## 9. 릴리스 증거
+
+- 소스 개선 커밋: `d6d7b74` — `fix: improve learner recovery and report accessibility`
+- `main` → `origin/main` 푸시 완료.
+- [GitHub Actions CI](https://github.com/WBmaker2/music-form-detective/actions/runs/33380274097) — success; Ubuntu에서 lint, typecheck, 줄 수, build, unit 149개, a11y 7개, E2E 7개 통과.
+- [GitHub Pages 배포](https://github.com/WBmaker2/music-form-detective/actions/runs/33380274115) — success.
+- [공개 HVC 결과](https://wbmaker2.github.io/music-form-detective/) — HTTP 200, 제목·정적 자산 200, `탐정 활동 시작하기` 후 `미션 1 · 같은 구간 찾기` 진입, 공개 콘솔 warn/error `[]`.
+
+이 보고서의 릴리스 증거를 반영한 문서 커밋은 별도 후속 커밋으로 기록합니다.
