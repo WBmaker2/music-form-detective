@@ -27,7 +27,7 @@ async function completeAllMissions(user: ReturnType<typeof userEvent.setup>) {
     await user.click(screen.getByRole("button", { name: "배열하러 가기" }));
     if (mission.sequenceOptions.length > 1) {
       await user.click(screen.getByRole("radio", { name: /배열 1/ }));
-      await user.click(screen.getByRole("button", { name: "근거 고르기" }));
+      await user.click(screen.getByRole("button", { name: "전체 듣기" }));
       await user.click(screen.getByRole("button", { name: "근거 고르기" }));
     } else {
       await user.click(screen.getByRole("button", { name: "이 순서로 정했어요" }));

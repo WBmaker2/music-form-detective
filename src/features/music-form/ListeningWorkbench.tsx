@@ -1,4 +1,4 @@
-import { useEffect, useMemo, type Ref } from "react";
+import { useEffect, useMemo, useRef, type Ref } from "react";
 import { AUDIO_MANIFEST, CLIP_URLS } from "../../audio/clipAssets";
 import { useClipPlayer, type QueueItem } from "../../audio/useClipPlayer";
 import { MISSION_IDS, getMission } from "../../content/missions";
@@ -30,6 +30,8 @@ export function ListeningWorkbench({
   const response = state.responses[mission.id];
   const player = useClipPlayer();
   const stopPlayback = player.stop;
+  const feedbackHeadingRef = useRef<HTMLHeadingElement>(null);
+  const previousAttemptCount = useRef(response.attempts.length);
 
   // 미션이 바뀌면 이전 미션의 재생을 멈춘다.
   useEffect(() => {
@@ -68,6 +70,15 @@ export function ListeningWorkbench({
 
   const locked = player.failedKey !== null;
   const lastAttempt = response.attempts[response.attempts.length - 1] ?? null;
+
+  useEffect(() => {
+    const attemptCount = response.attempts.length;
+    const newFailedAttempt = attemptCount > previousAttemptCount.current && lastAttempt?.accepted === false;
+    previousAttemptCount.current = attemptCount;
+    if (!newFailedAttempt) return;
+    feedbackHeadingRef.current?.focus();
+    feedbackHeadingRef.current?.scrollIntoView({ block: "start" });
+  }, [lastAttempt, response.attempts.length]);
 
   return (
     <section className="mfd-workbench" aria-labelledby="mfd-mission-heading">
@@ -122,6 +133,7 @@ export function ListeningWorkbench({
               dispatch={dispatch}
               arrangement={arrangement}
               lastAttempt={lastAttempt}
+              headingRef={feedbackHeadingRef}
             />
           )}
         </>

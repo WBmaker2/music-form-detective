@@ -118,7 +118,11 @@ describe("LearningReport", () => {
     const user = userEvent.setup();
     render(<ReportHarness initialState={buildReportState()} />);
     expect(screen.queryByText("사용한 근거")).not.toBeInTheDocument();
-    await user.click(screen.getAllByRole("button", { name: "다시 보기" })[0]);
+    const revisitButtons = screen.getAllByRole("button", { name: /미션 \d+ .* 다시 보기/ });
+    expect(revisitButtons).toHaveLength(6);
+    expect(revisitButtons[0]).toHaveAccessibleName("미션 1 같은 구간 찾기 다시 보기");
+    expect(revisitButtons[5]).toHaveAccessibleName("미션 6 섞인 순서 복원하기 다시 보기");
+    await user.click(revisitButtons[0]);
     expect(screen.getByText("사용한 근거")).toBeInTheDocument();
     expect(screen.getByText(/두 구간의 리듬과 음높이 흐름이 같아요/)).toBeInTheDocument();
     expect(screen.getByRole("listitem", { name: "1번째 칸, 구간 A" })).toBeInTheDocument();

@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import { type ClipPlayer, type QueueItem } from "../../audio/useClipPlayer";
 import { EVIDENCE_CATALOG, FORM_LABELS } from "../../content/missions";
 import type { FormMission, SessionStep } from "../../domain/types";
@@ -241,7 +242,7 @@ export function OrderPanel({
         />
         <PanelActions
           onBack={() => dispatch({ type: "GO_BACK" })}
-          nextLabel="근거 고르기"
+          nextLabel="전체 듣기"
           nextDisabled={response.selectedSequenceId === null}
           onNext={() => dispatch({ type: "GO_NEXT" })}
         />
@@ -362,12 +363,14 @@ export function EvidencePanel({
   dispatch,
   arrangement,
   lastAttempt,
+  headingRef,
 }: {
   readonly mission: FormMission;
   readonly response: MissionResponse;
   readonly dispatch: (action: SessionAction) => void;
   readonly arrangement: readonly string[];
   readonly lastAttempt: MissionResponse["attempts"][number] | null;
+  readonly headingRef: Ref<HTMLHeadingElement>;
 }) {
   return (
     <div className="mfd-panel mfd-step-enter">
@@ -419,6 +422,7 @@ export function EvidencePanel({
       <FeedbackPanel
         mission={mission}
         lastAttempt={lastAttempt}
+        headingRef={headingRef}
         revisionCount={response.revisionCount}
         onRevise={() => dispatch({ type: "START_REVISION" })}
       />

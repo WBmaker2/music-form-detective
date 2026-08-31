@@ -28,7 +28,7 @@ async function completeMission(page: Page, missionIndex: number): Promise<void> 
     await page.getByRole("button", { name: "근거 고르기" }).click();
   } else {
     await page.getByRole("radio", { name: /배열 1/ }).check();
-    await page.getByRole("button", { name: "근거 고르기" }).click();
+    await page.getByRole("button", { name: "전체 듣기", exact: true }).last().click();
     await page.getByRole("button", { name: "근거 고르기" }).click();
   }
   await page.getByRole("button", { name: FORM_NAME_REGEXES[missionIndex] }).click();

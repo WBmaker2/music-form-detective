@@ -86,6 +86,7 @@ export function LearningReport({ state, dispatch, headingRef }: LearningReportPr
                 type="button"
                 className="mfd-button mfd-button-ghost mfd-print-hide"
                 aria-expanded={detailOpen}
+                aria-label={`미션 ${index + 1} ${mission.title} 다시 보기`}
                 onClick={() => setDetailsOpenId(detailOpen ? null : missionId)}
               >
                 다시 보기

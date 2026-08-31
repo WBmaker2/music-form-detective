@@ -181,6 +181,10 @@ describe("근거·수정 단계", () => {
     const feedback = screen.getByRole("status");
     expect(feedback).toHaveTextContent("다시 들어 볼 수 있어요");
     expect(feedback).not.toHaveTextContent("정답");
+    const feedbackHeading = screen.getByRole("heading", { name: "한 번 더 살펴볼까요?" });
+    expect(feedbackHeading).toHaveFocus();
+    await user.tab();
+    expect(screen.getByRole("button", { name: "한 번 다시 고칠래요" })).toHaveFocus();
     await user.click(screen.getByRole("button", { name: "한 번 다시 고칠래요" }));
     expect(screen.getByText("두 소리는 어떤 관계인가요?")).toBeInTheDocument();
   });
@@ -202,6 +206,8 @@ describe("선택형 미션", () => {
     expect(firstOption).not.toBeChecked();
     await user.click(secondOption);
     expect(secondOption).toBeChecked();
+    expect(screen.getByRole("button", { name: "전체 듣기" })).toBeEnabled();
+    await user.click(screen.getByRole("button", { name: "전체 듣기" }));
     expect(screen.getByRole("button", { name: "근거 고르기" })).toBeEnabled();
   });
 });
