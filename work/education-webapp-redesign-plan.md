@@ -41,12 +41,12 @@
 
 | 역할 | 런타임 상태 | 실제 경로·실행 상태 |
 |---|---|---|
-| `$education-webapp-redesign` | available | `/Users/kimhongnyeon/.codex/skills/education-webapp-redesign/SKILL.md`를 완독하고 `references/asset-safety.md`를 읽었습니다. |
-| `$impeccable` | available | `/Users/kimhongnyeon/.codex/skills/impeccable/SKILL.md`를 읽고 `context.mjs`, `critique-storage.mjs`, `detect.mjs`를 실행했습니다. sub-agent 도구가 없어 초기 감사는 single-context degraded로 기록합니다. |
-| `$ui-ux-pro-max` | **available** | 사용자가 제공한 `/Users/kimhongnyeon/.agents/skills/ui-ux-pro-max/SKILL.md`를 완독했습니다. `search.py`로 디자인 시스템과 반응형·키보드·React 지침을 검색하고 설계 시스템을 저장했습니다. |
-| `$redesign-existing-projects` | available | `/Users/kimhongnyeon/.codex/skills/redesign-existing-projects/SKILL.md`를 읽었습니다. 기존 기능·상태·콘텐츠를 보존하는 구현 기준으로 사용합니다. |
-| `$imagegen` | available | `/Users/kimhongnyeon/.codex/skills/imagegen/SKILL.md`를 읽었습니다. 이번 단계에서는 새 이미지 생성을 호출하지 않았습니다. |
-| `Visualize` guidance | read | `/Users/kimhongnyeon/.codex/skills/impeccable/reference/visualize.md`를 읽었습니다. 이번 범위는 기존 장식 자산을 보존하고 코드로 인터랙션을 재구성하는 방향으로 확정해 새 컴프·이미지 생성은 실행하지 않습니다. |
+| `$education-webapp-redesign` | available | `~/.codex/skills/education-webapp-redesign/SKILL.md`를 완독하고 `references/asset-safety.md`를 읽었습니다. |
+| `$impeccable` | available | `~/.codex/skills/impeccable/SKILL.md`를 읽고 `context.mjs`, `critique-storage.mjs`, `detect.mjs`를 실행했습니다. sub-agent 도구가 없어 초기 감사는 single-context degraded로 기록합니다. |
+| `$ui-ux-pro-max` | **available** | 사용자가 제공한 `~/.agents/skills/ui-ux-pro-max/SKILL.md`를 완독했습니다. `search.py`로 디자인 시스템과 반응형·키보드·React 지침을 검색하고 설계 시스템을 저장했습니다. |
+| `$redesign-existing-projects` | available | `~/.codex/skills/redesign-existing-projects/SKILL.md`를 읽었습니다. 기존 기능·상태·콘텐츠를 보존하는 구현 기준으로 사용합니다. |
+| `$imagegen` | available | `~/.codex/skills/imagegen/SKILL.md`를 읽었습니다. 이번 단계에서는 새 이미지 생성을 호출하지 않았습니다. |
+| `Visualize` guidance | read | `~/.codex/skills/impeccable/reference/visualize.md`를 읽었습니다. 이번 범위는 기존 장식 자산을 보존하고 코드로 인터랙션을 재구성하는 방향으로 확정해 새 컴프·이미지 생성은 실행하지 않습니다. |
 
 추가로 `$impeccable`의 컨텍스트 실행 결과에서 `PRODUCT.md`, `DESIGN.md`, surface brief가 없음을 확인했습니다. 저장소 근거로 제품 사실을 `PRODUCT.md`에 기록하고, 새 시각 방향은 `$ui-ux-pro-max` 설계 시스템과 아래 적용 원칙으로 확정했습니다. `DESIGN.md` 대신 생성된 설계 시스템과 실행 계획을 현재 리디자인의 시각 기준으로 사용합니다.
 
@@ -103,7 +103,7 @@
 
 ### 설계 검색 근거
 
-- 디자인 시스템: `python3 /Users/kimhongnyeon/.agents/skills/ui-ux-pro-max/scripts/search.py "elementary music listening education tool" --design-system --variance 5 --motion 3 --density 4`
+- 디자인 시스템: `python3 ~/.agents/skills/ui-ux-pro-max/scripts/search.py "elementary music listening education tool" --design-system --variance 5 --motion 3 --density 4`
 - 반응형 UX: `mobile first no horizontal scroll` 결과의 모바일 우선·가로 넘침 방지·긴 토큰 줄바꿈 규칙
 - 키보드 UX: `keyboard focus multi step` 결과의 진행 표시·보이는 포커스·포커스 가림 방지 규칙
 - React 구현: `semantic buttons focus states --stack react` 결과의 semantic HTML·focus management 규칙

@@ -16,7 +16,7 @@
 ### Assessment B — 결정적 검사·브라우저 근거
 
 - Impeccable context: 기존 시각 구현은 있으나 `PRODUCT.md`, `DESIGN.md`, surface brief가 없음.
-- `node /Users/kimhongnyeon/.codex/skills/impeccable/scripts/detect.mjs --json src`: 결과 `[]`.
+- `node ~/.codex/skills/impeccable/scripts/detect.mjs --json src`: 결과 `[]`.
 - in-app Browser 콘솔 warn/error: 관찰된 항목 없음.
 - in-app Browser 320px 확인: `clientWidth=305`, `scrollWidth=305`, 가로 넘침 0px. 가로 넘침이 없다는 사실이 화면 계층과 CTA 배치가 적절하다는 뜻은 아닙니다.
 - Playwright CLI 직접 캡처: npm cache 권한 오류와 Chromium macOS `MachPortRendezvous … Permission denied`로 실패.
@@ -167,6 +167,6 @@ P0 기능 손상은 발견하지 못했습니다. P1은 핵심 화면의 스타�
 ### 자동·환경 검증 분리
 
 - `npm run lint`, `npm run typecheck`, `npm run check:lines`, `npm run test:run`(149개), `npm run test:a11y`(7개), `npm run build`, `git diff --check`: 통과.
-- 최종 `node /Users/kimhongnyeon/.codex/skills/impeccable/scripts/detect.mjs --json src`: `[]`.
+- 최종 `node ~/.codex/skills/impeccable/scripts/detect.mjs --json src`: `[]`.
 - `npm run test:e2e`와 `env CI=1 npm run test:e2e`의 macOS Chromium 실행은 `MachPortRendezvous … Permission denied`로 실패했습니다. 동일한 환경 제한을 앱 회귀로 분류하지 않았으며, in-app Browser 검토로 대체 가능한 범위만 확인했습니다.
 - VoiceOver, 실제 iOS/Android 기기, 실제 교사·학습자 수용 검토는 실행하지 않았습니다.

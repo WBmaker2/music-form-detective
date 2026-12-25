@@ -6,7 +6,7 @@
 ## 먼저 확인한 규칙과 계획
 
 - `$education-webapp-redesign` 본문과 `references/asset-safety.md`를 읽고 계획 → 초기 감사 → 설계 시스템 → 구현 → 최종 검증 순서를 따랐습니다.
-- 사용자가 제공한 정확한 `$ui-ux-pro-max` 경로 `/Users/kimhongnyeon/.agents/skills/ui-ux-pro-max/SKILL.md`를 완독했습니다.
+- 사용자가 제공한 정확한 `$ui-ux-pro-max` 경로 `~/.agents/skills/ui-ux-pro-max/SKILL.md`를 완독했습니다.
 - 저장소의 구현 계획, README, 콘텐츠 검수, QA 체크리스트, 이미지·오디오 권리 장부를 확인했습니다.
 - 시작 시 `git status`는 깨끗했고, 기존 브랜치와 프로덕션 base(`/music-form-detective/`)를 보존했습니다.
 - 결과물은 `PRODUCT.md`, `design-system/MASTER.md`, `design-system/music-form-detective/MASTER.md`, 계획서와 초기·최종 감사 문서에 기록했습니다.
@@ -45,7 +45,7 @@
 | `npm run test:a11y` | 통과 | 7개 테스트, serious/critical 0건 |
 | `npm run build` | 통과 | Vite production build와 Pages base 자산 생성 |
 | `git diff --check` | 통과 | 공백 오류 없음 |
-| `node /Users/kimhongnyeon/.codex/skills/impeccable/scripts/detect.mjs --json src` | 통과 | 결과 `[]` |
+| `node ~/.codex/skills/impeccable/scripts/detect.mjs --json src` | 통과 | 결과 `[]` |
 
 ## 실제 브라우저 검토
 
